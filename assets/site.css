@@ -133,13 +133,21 @@ section.block { padding: 80px 0; border-top: 1px solid var(--divider); }
 .exp { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 56px; }
 .exp h2 { font-size: clamp(30px, 4.6vw, 44px); margin-top: 10px; }
 .exp-years { font-size: clamp(72px, 11vw, 128px); font-weight: 800; line-height: 0.9; letter-spacing: -0.04em; color: var(--accent); margin-top: 28px; }
-.exp-years small { display: block; font-size: 16px; letter-spacing: 0; color: var(--muted); font-weight: 600; margin-top: 10px; }
+.exp-years small { display: block; max-width: 18em; font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--muted); font-weight: 600; margin-top: 10px; }
 .exp-body { display: flex; flex-direction: column; gap: 16px; font-size: 17px; }
 .timeline { list-style: none; margin: 12px 0 0; padding: 0; border-top: 2px solid var(--text); }
-.timeline li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--divider); }
+.timeline > li { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--divider); }
 .timeline .when { font-size: 14px; font-weight: 800; color: var(--accent-700); }
 .timeline h3 { font-size: 18px; margin-bottom: 4px; }
 .timeline p { font-size: 15px; color: var(--muted); }
+.timeline .where { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.timeline ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--muted); }
+.timeline ul li { display: list-item; padding: 0; border: 0; }
+.timeline ul li::marker { color: var(--accent); }
+.exp-side { align-self: start; position: sticky; top: 96px; }
+.exp-award { display: flex; flex-direction: column; gap: 2px; margin-top: 28px; padding: 14px 16px; border-left: 4px solid var(--accent); background: var(--surface); }
+.exp-award b { font-size: 16px; }
+.exp-award span { font-size: 14px; color: var(--muted); }
 .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; margin-top: 44px; }
 .skill { padding: 20px; background: var(--surface); }
 .skill h3 { font-size: 15px; letter-spacing: 0.02em; margin-bottom: 10px; }
@@ -240,6 +248,7 @@ footer a:hover { color: var(--app); text-decoration: underline; }
   .app-media { height: 340px; }
   .exp, .demo, .build { gap: 28px; }
   .demo .phone { order: 2; }
+  .exp-side { position: static; }
 }
 @media (max-width: 600px) {
   .wrap { padding: 0 16px; }
@@ -253,7 +262,7 @@ footer a:hover { color: var(--app); text-decoration: underline; }
   .app-head h3 { font-size: 24px; }
   .app-hero { padding: 40px 0 56px; }
   .app-hero .app-icon { width: 68px; height: 68px; }
-  .timeline li, .stack li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .timeline > li, .stack li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .contact { padding: 26px 20px; }
   .actions .btn { flex: 1 1 auto; }
   .shot img { height: min(440px, 64vh); }

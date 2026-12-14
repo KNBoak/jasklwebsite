@@ -370,11 +370,11 @@ def home():
         {"@type": "Organization", "@id": f"{SITE}/#org", "name": "JASKL", "url": f"{SITE}/", "email": EMAIL,
          "founder": {"@type": "Person", "@id": f"{SITE}/#kevin"},
          "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": EMAIL}},
-        {"@type": "Person", "@id": f"{SITE}/#kevin", "name": "Kevin Boak", "url": f"{SITE}/", "jobTitle": "Android app developer and data engineer", "worksFor": {"@id": f"{SITE}/#org"}},
+        {"@type": "Person", "@id": f"{SITE}/#kevin", "name": "Kevin Boak", "url": f"{SITE}/", "jobTitle": "Backend software and data engineer, Android app developer", "worksFor": {"@id": f"{SITE}/#org"}, "address": {"@type": "PostalAddress", "addressLocality": "Kitchener", "addressRegion": "ON", "addressCountry": "CA"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Waterloo"}, "knowsAbout": ["Go", "Scala", "Spark", "Kafka", "Python", "SQL", "Kotlin", "Android development", "Data engineering"]},
         {"@type": "WebSite", "name": "JASKL", "alternateName": ["JASKL Apps", "Kevin Boak"], "url": f"{SITE}/", "publisher": {"@id": f"{SITE}/#org"}},
     ]}
     title = "Kevin Boak · Android apps and data engineering · JASKL"
-    desc = "Kevin Boak builds Android apps under the JASKL name: WordSquares, Jumble Crosswords, ScatterWords, Wordstack and Learn Everything. Before that, 7+ years as a data engineer."
+    desc = "Kevin Boak builds Android apps under the JASKL name: WordSquares, Jumble Crosswords, ScatterWords, Wordstack and Learn Everything. Before that, 6+ years as a backend and data engineer at Index Exchange and StackAdapt."
     out = head(title, desc, f"{SITE}/", "", f"{SITE}/apps/wordsquares/img/feature.webp", style, ld)
     out += nav("", [("#apps", "Apps", False), ("#experience", "Experience", False), ("#web", "Web apps", True), ("#contact", "Contact", True)])
     out += f"""
@@ -383,15 +383,15 @@ def home():
     <div class="wrap">
       <div>
         <p class="kicker">JASKL · Kevin Boak</p>
-        <h1>Data engineer turned <em>Android app developer.</em></h1>
-        <p class="lede muted">I'm Kevin Boak. I spent more than seven years as a data engineer, building the pipelines and warehouses behind other people's products. Now I build my own: four word games and a learning app for Android, each with its own backend.</p>
+        <h1>Backend engineer turned <em>Android app developer.</em></h1>
+        <p class="lede muted">I'm Kevin Boak, a backend and data engineer from Kitchener, Ontario. I spent six years building high-throughput pipelines and reporting platforms at Index Exchange and StackAdapt. Now I build my own products: four word games and a learning app for Android, each with its own backend.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#apps">See the apps</a>
           <a class="btn btn-secondary" href="#experience">My background</a>
         </div>
         <div class="stats">
           <div class="stat"><b>{len(APPS)}</b><span>Android apps</span></div>
-          <div class="stat"><b>7+ yrs</b><span>data engineering</span></div>
+          <div class="stat"><b>6+ yrs</b><span>backend &amp; data engineering</span></div>
           <div class="stat"><b>{len(WEB_APPS)}</b><span>web apps</span></div>
         </div>
       </div>
@@ -419,25 +419,42 @@ def home():
   <section class="block" id="experience" aria-labelledby="exp-title">
     <div class="wrap">
       <div class="exp">
-        <div>
+        <div class="exp-side">
           <p class="kicker">Experience</p>
-          <h2 id="exp-title">Seven years in data, now shipping apps</h2>
-          <p class="exp-years">7+<small>years as a data engineer</small></p>
+          <h2 id="exp-title">Six years of backend and data engineering, now shipping apps</h2>
+          <p class="exp-years">6+<small>years building high-throughput pipelines, reporting platforms and distributed services</small></p>
+          <p class="exp-award"><b>2020 New Engineer of the Year</b><span>Index Exchange</span></p>
         </div>
         <div class="exp-body">
-          <p>Before apps, I was a backend data engineer. I built and ran the pipelines that move data from source systems into warehouses, modelled it so analysts and products could trust it, and kept it all running on schedule.</p>
+          <p>Before apps, I was a backend and data engineer. At Index Exchange I owned the user-facing reporting systems end to end, and at StackAdapt I modernized business-critical pipelines. I work in Go, Scala and Spark, Python and SQL, and I'm used to working closely with data science, product and client teams.</p>
           <p class="muted">That background is all over the apps. The word lists are cleaned by pipelines, the level generators are checked against reference output, and scores are validated on the server before they reach a leaderboard. The parts users never see get the same care as the parts they do.</p>
           <ol class="timeline">
-            <li><span class="when">Now</span><div><h3>Android app developer, JASKL</h3><p>Designing, building and publishing my own apps end to end: native Kotlin with Jetpack Compose and React Native with Expo, Supabase and Firebase backends, Google Play billing and ads, and the Claude API.</p></div></li>
-            <li><span class="when">7+ years</span><div><h3>Data engineer</h3><p>Batch and streaming pipelines, data modelling and warehousing, SQL and Python at scale, orchestration and data quality checks for production analytics.</p></div></li>
+            <li><span class="when">2025 – now</span><div><h3>Independent Android app &amp; game developer</h3><p class="where">JASKL · Kitchener, ON (remote)</p><ul>
+              <li>Design, build and ship Android apps and games solo, end to end: concept, game design, code, testing, store listing and release.</li>
+              <li>Use Claude Code as a core part of the workflow, directing AI agents and reviewing, testing and correcting their output.</li>
+              <li>Build, deploy and host my own web apps at jaskl.ca.</li></ul></div></li>
+            <li><span class="when">Feb 2024 – Sep 2025</span><div><h3>Backend Golang Engineer</h3><p class="where">StackAdapt · Toronto, ON (remote)</p><ul>
+              <li>Designed and built an internal reporting service that gave teams across the company visibility into key performance metrics.</li>
+              <li>Migrated several high-throughput, business-critical data pipelines from HTTP to gRPC and Kafka, improving throughput, reliability and scalability.</li>
+              <li>Designed, built and supported a new end-to-end AWS SES email events pipeline, partnering with data science to keep downstream data accurate.</li></ul></div></li>
+            <li><span class="when">Jun 2019 – Feb 2024</span><div><h3>Senior Data Engineer (SE1 to SE3)</h3><p class="where">Index Exchange · Kitchener, ON</p><ul>
+              <li>Designed, built and maintained the user-facing reporting platforms (CAL, Reporting API, Looker) used by internal teams and external clients.</li>
+              <li>Subject matter expert for all user-reporting systems, leading improvements and keeping mission-critical reporting reliable.</li>
+              <li>Built and operated reporting pipelines with Go, Spark/Scala, Vertica, Airflow, Kubernetes and Docker, monitored with OpenTelemetry, Prometheus and Grafana.</li>
+              <li>Named 2020 New Engineer of the Year; promoted from SE1 to SE3 in four years.</li></ul></div></li>
+            <li><span class="when">2015 – 2019</span><div><h3>BSc, Astrophysics &amp; Mathematics</h3><p class="where">University of Waterloo</p><ul>
+              <li>Dean's List all four years, with a cumulative average above 90%.</li></ul></div></li>
           </ol>
         </div>
       </div>
       <div class="skills">
-        <div class="skill"><h3>Data engineering</h3><ul class="chips"><li>SQL</li><li>Python</li><li>Spark / PySpark</li><li>ETL / ELT</li><li>Data modelling</li><li>Warehousing</li><li>Orchestration</li><li>Data quality</li></ul></div>
-        <div class="skill"><h3>Android</h3><ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Room / SQLite</li><li>Reanimated</li></ul></div>
-        <div class="skill"><h3>Backend</h3><ul class="chips"><li>Supabase</li><li>Postgres + RLS</li><li>Edge Functions</li><li>Firebase</li><li>FCM push</li><li>Play Billing</li><li>AdMob</li></ul></div>
-        <div class="skill"><h3>AI</h3><ul class="chips"><li>Claude API</li><li>Structured outputs</li><li>Content generation</li><li>Claude Code</li></ul></div>
+        <div class="skill"><h3>Languages</h3><ul class="chips"><li>Go</li><li>Scala</li><li>Python</li><li>SQL</li><li>TypeScript</li><li>Kotlin</li></ul></div>
+        <div class="skill"><h3>Data &amp; streaming</h3><ul class="chips"><li>Spark</li><li>Kafka</li><li>gRPC</li><li>REST</li><li>Airflow</li><li>Oozie</li></ul></div>
+        <div class="skill"><h3>Databases &amp; storage</h3><ul class="chips"><li>Vertica</li><li>ClickHouse</li><li>MySQL</li><li>MariaDB</li><li>Postgres</li><li>Elasticsearch</li><li>HDFS</li><li>S3</li></ul></div>
+        <div class="skill"><h3>Cloud &amp; DevOps</h3><ul class="chips"><li>AWS</li><li>Kubernetes</li><li>Docker</li><li>GitLab CI/CD</li></ul></div>
+        <div class="skill"><h3>Observability &amp; BI</h3><ul class="chips"><li>Prometheus</li><li>Grafana</li><li>InfluxDB</li><li>OpenTelemetry</li><li>Looker</li></ul></div>
+        <div class="skill"><h3>Mobile &amp; apps</h3><ul class="chips"><li>Jetpack Compose</li><li>React Native</li><li>Expo</li><li>Supabase</li><li>Firebase</li><li>Play Billing</li><li>Claude API</li><li>Claude Code</li></ul></div>
+        <div class="skill"><h3>Ways of working</h3><ul class="chips"><li>Agile</li><li>Scrum Master</li><li>JIRA</li><li>English and ASL</li></ul></div>
       </div>
     </div>
   </section>
