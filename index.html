@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JASKL · Apps by Kevin Boak</title>
-<meta name="description" content="JASKL is Kevin Boak's software company. Find every JASKL app in one place: an AI tutor for self-study university courses, Kindred AI, and more on the way.">
+<title>Kevin Boak · Android apps and data engineering · JASKL</title>
+<meta name="description" content="Kevin Boak builds Android apps under the JASKL name: WordSquares, Jumble Crosswords, ScatterWords, Wordstack and Learn Everything. Before that, 7+ years as a data engineer.">
 <meta name="author" content="Kevin Boak">
 <link rel="canonical" href="https://jaskl.ca/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect x=%272%27 y=%272%27 width=%2712%27 height=%2712%27 fill=%27%23ec3013%27/%3E%3C/svg%3E">
@@ -13,231 +13,87 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jaskl.ca/">
 <meta property="og:site_name" content="JASKL">
-<meta property="og:title" content="JASKL · Apps by Kevin Boak">
-<meta property="og:description" content="JASKL is Kevin Boak's software company. Find every JASKL app in one place.">
-<!-- Tells Google the company's name, who runs it and how to reach it. -->
+<meta property="og:title" content="Kevin Boak · Android apps and data engineering · JASKL">
+<meta property="og:description" content="Kevin Boak builds Android apps under the JASKL name: WordSquares, Jumble Crosswords, ScatterWords, Wordstack and Learn Everything. Before that, 7+ years as a data engineer.">
+<meta property="og:image" content="https://jaskl.ca/apps/wordsquares/img/feature.webp">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [
- {"@type": "Organization", "@id": "https://jaskl.ca/#org", "name": "JASKL", "url": "https://jaskl.ca/", "email": "jaskl.support@gmail.com",
-  "founder": {"@type": "Person", "name": "Kevin Boak"},
-  "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "jaskl.support@gmail.com"}},
- {"@type": "WebSite", "name": "JASKL", "alternateName": ["JASKL Apps", "Kevin Boak"], "url": "https://jaskl.ca/", "publisher": {"@id": "https://jaskl.ca/#org"}}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://jaskl.ca/#org",
+   "name": "JASKL",
+   "url": "https://jaskl.ca/",
+   "email": "jaskl.support@gmail.com",
+   "founder": {
+    "@type": "Person",
+    "@id": "https://jaskl.ca/#kevin"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer support",
+    "email": "jaskl.support@gmail.com"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://jaskl.ca/#kevin",
+   "name": "Kevin Boak",
+   "url": "https://jaskl.ca/",
+   "jobTitle": "Android app developer and data engineer",
+   "worksFor": {
+    "@id": "https://jaskl.ca/#org"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "name": "JASKL",
+   "alternateName": [
+    "JASKL Apps",
+    "Kevin Boak"
+   ],
+   "url": "https://jaskl.ca/",
+   "publisher": {
+    "@id": "https://jaskl.ca/#org"
+   }
+  }
+ ]
+}
 </script>
 <!-- The saved theme, before anything paints (no flash). -->
 <script>try { var t = localStorage.getItem("jaskl.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  /* Modernist, the design system the apps use (tutor.jaskl.ca, kindred.jaskl.ca): Archivo, square corners, one red accent. */
-  :root {
-    --color-bg: #f3f2f2; --color-surface: #eae9e9; --color-text: #201e1d; --color-accent: #ec3013;
-    --color-accent-600: #dd2b0f; --color-accent-700: #ae1800; --color-accent-100: #fff2ef; --color-accent-800: #7c1405;
-    --color-divider: color-mix(in srgb, #201e1d 40%, transparent);
-    --muted: color-mix(in srgb, var(--color-text) 62%, transparent);
-    --on-color: #fff;
-    --font: "Archivo", system-ui, -apple-system, sans-serif;
-    /* One colour per app, for its tile. */
-    --c-red: #ec3013; --c-magenta: #b02a78; --c-blue: #2f5fa8; --c-teal: #0f7c7c; --c-purple: #7a3fa0; --c-amber: #a3520c; --c-green: #1f7a46;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --color-bg: #161514; --color-surface: #232120; --color-text: #f0eeed; --color-accent: #ff563c;
-      --color-accent-600: #ff9783; --color-accent-700: #ffc4b8; --color-accent-100: #4d170e; --color-accent-800: #ffe0d9;
-      --color-divider: color-mix(in srgb, #f0eeed 32%, transparent);
-      --on-color: #161514;
-      --c-red: #ff563c; --c-magenta: #f08cc6; --c-blue: #8fb4ff; --c-teal: #6fd6d6; --c-purple: #d4a3f5; --c-amber: #f5a65b; --c-green: #5fd08f;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --color-bg: #161514; --color-surface: #232120; --color-text: #f0eeed; --color-accent: #ff563c;
-    --color-accent-600: #ff9783; --color-accent-700: #ffc4b8; --color-accent-100: #4d170e; --color-accent-800: #ffe0d9;
-    --color-divider: color-mix(in srgb, #f0eeed 32%, transparent);
-    --on-color: #161514;
-    --c-red: #ff563c; --c-magenta: #f08cc6; --c-blue: #8fb4ff; --c-teal: #6fd6d6; --c-purple: #d4a3f5; --c-amber: #f5a65b; --c-green: #5fd08f;
-    color-scheme: dark;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
-  h1, h2, h3 { font-weight: 800; line-height: 1.1; letter-spacing: -0.015em; margin: 0; }
-  p { margin: 0; }
-  a { color: var(--color-accent-700); text-underline-offset: 3px; }
-  a:hover { color: var(--color-accent); }
-  :focus { outline: none; }
-  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-  ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
-  svg { display: block; }
-  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); }
-  .muted { color: var(--muted); }
-  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  /* — buttons — */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 20px;
-    font: inherit; font-size: 15px; font-weight: 800; line-height: 1.2; text-decoration: none; cursor: pointer;
-    color: var(--color-text); background: transparent; border: 1px solid transparent; border-radius: 0;
-  }
-  .btn-primary { background: var(--color-accent); color: var(--on-color); }
-  .btn-primary:hover { background: var(--color-accent-600); color: var(--on-color); }
-  .btn-secondary { border-color: var(--color-divider); }
-  .btn-secondary:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); color: var(--color-text); }
-  .btn-ghost { color: var(--color-accent-700); min-height: 44px; padding: 10px 12px; }
-  .btn-ghost:hover { background: color-mix(in srgb, var(--color-accent) 10%, transparent); }
-
-  /* — header — */
-  .nav { position: sticky; top: 0; z-index: 10; background: var(--color-bg); border-bottom: 2px solid var(--color-divider); }
-  .nav .wrap { display: flex; align-items: center; gap: 4px; min-height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; color: inherit; text-decoration: none; font-size: 18px; font-weight: 800; letter-spacing: 0.04em; min-height: 44px; }
-  .brand:hover { color: inherit; }
-  .brand-mark { width: 14px; height: 14px; background: var(--color-accent); }
-  .nav-link { color: inherit; text-decoration: none; font-size: 14px; font-weight: 600; padding: 12px 10px; }
-  .nav-link:hover { color: var(--color-accent); }
-  .theme-btn { width: 44px; height: 44px; padding: 0; color: var(--color-text); }
-  .theme-btn:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
-  .theme-btn .moon { display: none; }
-  :root[data-theme="dark"] .theme-btn .sun { display: none; }
-  :root[data-theme="dark"] .theme-btn .moon { display: block; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .theme-btn .sun { display: none; }
-    :root:not([data-theme="light"]) .theme-btn .moon { display: block; }
-  }
-
-  /* — hero — */
-  .hero { padding: 72px 0 64px; border-bottom: 2px solid var(--color-divider); }
-  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: end; }
-  .hero h1 { font-size: clamp(40px, 7.4vw, 76px); margin-top: 14px; }
-  .hero h1 em { font-style: normal; color: var(--color-accent); }
-  .hero .lede { font-size: 18px; max-width: 32em; margin-top: 20px; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-  /* A grid of squares, one lit per app: the "app of apps" in one picture. */
-  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 340px; justify-self: end; width: 100%; }
-  .tiles span { aspect-ratio: 1; background: var(--color-surface); }
-  .tiles span.on { background: var(--tile); }
-  .tiles span.mark { background: var(--color-accent); }
-
-  /* — sections — */
-  section.block { padding: 64px 0; border-bottom: 2px solid var(--color-divider); }
-  .section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
-  .section-head h2 { font-size: clamp(30px, 5vw, 42px); margin-top: 10px; }
-  .count { font-size: 14px; font-weight: 600; }
-
-  /* — app directory — */
-  .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 20px; }
-  .tools[hidden] { display: none; }
-  .search { position: relative; flex: 1 1 240px; max-width: 360px; }
-  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
-  .input {
-    width: 100%; min-height: 44px; padding: 10px 12px; font: inherit; font-size: 15px; color: var(--color-text);
-    caret-color: var(--color-accent); background: var(--color-surface); border: 1px solid var(--color-divider); border-radius: 0;
-  }
-  .input:hover { border-color: color-mix(in srgb, var(--color-text) 55%, transparent); }
-  .input:focus-visible { border-color: var(--color-accent); outline-offset: 0; }
-  .search .input { padding-left: 38px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip {
-    min-height: 40px; padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
-    color: var(--color-text); background: transparent; border: 1px solid var(--color-divider); border-radius: 0;
-  }
-  .chip:hover { background: color-mix(in srgb, var(--color-text) 7%, transparent); }
-  .chip[aria-pressed="true"] { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
-
-  .apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-  .app[hidden] { display: none; }
-  .app-card {
-    height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 20px; text-decoration: none; color: inherit;
-    background: var(--color-surface); border-top: 4px solid var(--app);
-  }
-  .app-card:hover { color: inherit; background: color-mix(in srgb, var(--app) 9%, var(--color-surface)); }
-  .app-card:focus-visible { outline-offset: -2px; }
-  .app-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-  .app-icon { width: 52px; height: 52px; flex: none; display: grid; place-items: center; background: var(--app); color: var(--on-color); }
-  .app-icon svg { width: 28px; height: 28px; }
-  .app-tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
-  .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; padding: 3px 10px; border: 1px solid var(--color-divider); white-space: nowrap; }
-  .tag-status { border-color: var(--app); color: var(--app); }
-  .app-name { font-size: 22px; font-weight: 800; line-height: 1.2; }
-  .app-desc { font-size: 15px; color: var(--muted); flex: 1; }
-  .app-go { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; border-top: 1px solid var(--color-divider); font-size: 14px; }
-  .app-host { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .app-open { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: var(--app); white-space: nowrap; }
-  .app-card:hover .app-open svg { transform: translateX(3px); }
-  .app-open svg { transition: transform 0.15s; }
-  .app.more .app-card { --app: var(--color-divider); background: transparent; border: 2px dashed var(--color-divider); justify-content: center; }
-  .app.more .app-card:hover { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
-  .app.more .app-icon { background: transparent; color: var(--muted); border: 2px dashed var(--color-divider); }
-  .app.more .app-open { color: var(--color-accent-700); }
-  .empty { padding: 32px 0; font-size: 15px; }
-
-  /* — about — */
-  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 48px; }
-  .about h2 { font-size: clamp(30px, 5vw, 42px); margin-top: 10px; }
-  .about .body { display: flex; flex-direction: column; gap: 14px; font-size: 17px; }
-  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-top: 48px; border-top: 2px solid var(--color-text); }
-  .pillar { padding: 20px 24px 0 0; }
-  .pillar + .pillar { padding-left: 24px; border-left: 1px solid var(--color-divider); }
-  .pillar-n { font-size: 14px; font-weight: 800; color: var(--color-accent-700); }
-  .pillar h3 { font-size: 20px; margin: 8px 0 6px; }
-  .pillar p { font-size: 15px; color: var(--muted); }
-
-  /* — contact — */
-  .contact-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 0; border: 2px solid var(--color-accent); }
-  .contact-info { padding: 32px; display: flex; flex-direction: column; gap: 16px; background: color-mix(in srgb, var(--color-accent) 8%, var(--color-bg)); }
-  .contact-info h2 { font-size: clamp(30px, 5vw, 42px); }
-  .email { font-size: clamp(18px, 2.6vw, 22px); font-weight: 800; overflow-wrap: anywhere; color: var(--color-text); text-decoration: none; }
-  .email:hover { color: var(--color-accent); text-decoration: underline; }
-  .contact-info .actions { margin-top: 4px; }
-  .copied { font-size: 14px; font-weight: 600; min-height: 22px; color: var(--color-accent-700); }
-  .contact-form { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
-  .field { display: flex; flex-direction: column; gap: 6px; }
-  .field label { font-size: 13px; font-weight: 600; color: var(--muted); }
-  textarea.input { min-height: 140px; resize: vertical; line-height: 1.5; }
-  select.input { appearance: none; padding-right: 36px; cursor: pointer;
-    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-    background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
-  .form-note { font-size: 13px; }
-
-  /* — footer — */
-  footer { padding: 32px 0 48px; font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
-  footer nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  footer a { color: inherit; font-weight: 600; text-decoration: none; }
-  footer a:hover { color: var(--color-accent); text-decoration: underline; }
-
-  @media (max-width: 860px) {
-    .hero .wrap, .about, .contact-box { grid-template-columns: minmax(0, 1fr); }
-    .tiles { justify-self: start; max-width: 260px; }
-    .about { gap: 20px; }
-    .pillars { grid-template-columns: minmax(0, 1fr); }
-    .pillar, .pillar + .pillar { padding: 18px 0; border-left: 0; }
-    .pillar + .pillar { border-top: 1px solid var(--color-divider); }
-  }
-  @media (max-width: 560px) {
-    .wrap { padding: 0 16px; }
-    .nav-link.hide-sm { display: none; }
-    .hero { padding: 44px 0 44px; }
-    .hero .wrap { gap: 32px; }
-    .tiles { display: none; }
-    section.block { padding: 48px 0; }
-    .actions .btn { flex: 1 1 auto; }
-    .contact-info, .contact-form { padding: 22px 18px; }
-  }
+  .app-wordsquares { --app: #2c2847; --app-ink: #5b4a9e; --on-app: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-wordsquares { --app: #e5b94e; --app-ink: #e5b94e; --on-app: #1d1a2e; } }
+  :root[data-theme="dark"] .app-wordsquares { --app: #e5b94e; --app-ink: #e5b94e; --on-app: #1d1a2e; }
+  .app-jumble-crosswords { --app: #0f766e; --app-ink: #0f766e; --on-app: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-jumble-crosswords { --app: #2dd4bf; --app-ink: #5eead4; --on-app: #0b1f1d; } }
+  :root[data-theme="dark"] .app-jumble-crosswords { --app: #2dd4bf; --app-ink: #5eead4; --on-app: #0b1f1d; }
+  .app-scatterwords { --app: #3e4259; --app-ink: #4b5280; --on-app: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-scatterwords { --app: #aab1d9; --app-ink: #c3c9ee; --on-app: #1b1d2a; } }
+  :root[data-theme="dark"] .app-scatterwords { --app: #aab1d9; --app-ink: #c3c9ee; --on-app: #1b1d2a; }
+  .app-wordstack { --app: #0e7490; --app-ink: #0e7490; --on-app: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-wordstack { --app: #5ec8e5; --app-ink: #7dd8ef; --on-app: #0d1420; } }
+  :root[data-theme="dark"] .app-wordstack { --app: #5ec8e5; --app-ink: #7dd8ef; --on-app: #0d1420; }
+  .app-learn-everything { --app: #0b0b10; --app-ink: #4d6100; --on-app: #d4ff3a; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .app-learn-everything { --app: #d4ff3a; --app-ink: #d4ff3a; --on-app: #0b0b10; } }
+  :root[data-theme="dark"] .app-learn-everything { --app: #d4ff3a; --app-ink: #d4ff3a; --on-app: #0b0b10; }
 </style>
 </head>
 <body>
-
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="JASKL, back to the top"><span class="brand-mark" aria-hidden="true"></span>JASKL</a>
+    <a class="brand" href="./" aria-label="JASKL home"><span class="brand-mark" aria-hidden="true"></span>JASKL</a>
     <a class="nav-link" href="#apps">Apps</a>
-    <a class="nav-link hide-sm" href="#about">About</a>
-    <a class="nav-link" href="#contact">Contact</a>
+    <a class="nav-link" href="#experience">Experience</a>
+    <a class="nav-link hide-sm" href="#web">Web apps</a>
+    <a class="nav-link hide-sm" href="#contact">Contact</a>
     <button class="btn theme-btn" type="button" id="theme" aria-label="Switch to dark mode" title="Dark mode">
       <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
       <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -245,19 +101,30 @@
   </div>
 </header>
 
-<main id="top">
+<main id="main">
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="kicker">JASKL · Software by Kevin Boak</p>
-        <h1>Useful apps, <em>built carefully.</em></h1>
-        <p class="lede muted">JASKL makes focused web apps that each do one job well. Every one of them lives here: pick an app to open it, or get in touch.</p>
+        <p class="kicker">JASKL · Kevin Boak</p>
+        <h1>Data engineer turned <em>Android app developer.</em></h1>
+        <p class="lede muted">I'm Kevin Boak. I spent more than seven years as a data engineer, building the pipelines and warehouses behind other people's products. Now I build my own: four word games and a learning app for Android, each with its own backend.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#apps">Browse the apps</a>
-          <a class="btn btn-secondary" href="#contact">Contact us</a>
+          <a class="btn btn-primary" href="#apps">See the apps</a>
+          <a class="btn btn-secondary" href="#experience">My background</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>5</b><span>Android apps</span></div>
+          <div class="stat"><b>7+ yrs</b><span>data engineering</span></div>
+          <div class="stat"><b>3</b><span>web apps</span></div>
         </div>
       </div>
-      <div class="tiles" id="tiles" aria-hidden="true"></div>
+      <div class="icon-fan">
+        <a href="apps/wordsquares/" aria-label="WordSquares"><img src="apps/wordsquares/img/icon.webp" alt="" width="256" height="256"></a>
+        <a href="apps/jumble-crosswords/" aria-label="Jumble Crosswords"><img src="apps/jumble-crosswords/img/icon.webp" alt="" width="256" height="256"></a>
+        <a href="apps/scatterwords/" aria-label="ScatterWords"><img src="apps/scatterwords/img/icon.webp" alt="" width="256" height="256"></a>
+        <a href="apps/wordstack/" aria-label="Wordstack"><img src="apps/wordstack/img/icon.webp" alt="" width="256" height="256"></a>
+        <a href="apps/learn-everything/" aria-label="Learn Everything"><img src="apps/learn-everything/img/icon.webp" alt="" width="256" height="256"></a>
+      </div>
     </div>
   </section>
 
@@ -265,144 +132,175 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">The apps</p>
-          <h2 id="apps-title">Everything JASKL makes</h2>
+          <p class="kicker">Android apps</p>
+          <h2 id="apps-title">What I've built</h2>
         </div>
-        <span class="count muted" id="count" aria-live="polite"></span>
+        <p class="muted">Every app has its own page with screenshots, a demo video and a link to Google Play. The screenshots and videos come straight from the apps running on Android.</p>
       </div>
-
-      <!-- Search and category filters: shown once there are enough apps to need them (see FILTER_FROM below). -->
-      <div class="tools" id="tools" hidden>
-        <label class="search">
-          <span class="visually-hidden">Search the apps</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input class="input" type="search" id="q" placeholder="Search the apps" autocomplete="off">
-        </label>
-        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="showcase">
+        <article class="app-row app-wordsquares" aria-labelledby="t-wordsquares">
+          <a class="app-media" href="apps/wordsquares/#screenshots" aria-label="WordSquares screenshots"><img src="apps/wordsquares/img/01-daily-5x5.webp" alt="" loading="lazy" width="720" height="1600"><img src="apps/wordsquares/img/02-how-to-play.webp" alt="" loading="lazy" width="720" height="1600"></a>
+          <div class="app-body">
+            <div class="app-head">
+              <img class="app-icon" src="apps/wordsquares/img/icon.webp" alt="" width="64" height="64">
+              <div>
+                <h3 id="t-wordsquares"><a href="apps/wordsquares/">WordSquares</a></h3>
+                <p class="app-tagline">Slide. Lock. Spell it both ways.</p>
+              </div>
+            </div>
+            <ul class="chips" aria-label="About this app"><li>Word puzzle</li><li>Kotlin</li><li>Jetpack Compose</li><li>Supabase</li></ul>
+            <p class="app-desc">A sliding-tile puzzle where the answer is a word square that reads the same across and down. Slide rows and columns, lock the letters you&#x27;re sure of, and put every tile back in its square.</p>
+            <div class="app-links">
+              <a class="btn btn-primary btn-small" href="apps/wordsquares/">More about WordSquares <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-secondary btn-small" href="apps/wordsquares/#screenshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Screenshots</a>
+              <a class="btn btn-secondary btn-small" href="apps/wordsquares/#demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14"/><path d="M16 10l6-3v10l-6-3"/></svg> Demo</a>
+              <a class="btn btn-secondary btn-small" href="https://play.google.com/store/apps/details?id=com.tessera.ca" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v18.4c0 .6.7 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.7 2.1c-.5-.3-1.2.1-1.2.7z"/></svg> Get it on Google Play</a>
+            </div>
+          </div>
+        </article>
+        <article class="app-row app-jumble-crosswords" aria-labelledby="t-jumble-crosswords">
+          <a class="app-media" href="apps/jumble-crosswords/#screenshots" aria-label="Jumble Crosswords screenshots"><img src="apps/jumble-crosswords/img/01-puzzle.webp" alt="" loading="lazy" width="720" height="1600"><img src="apps/jumble-crosswords/img/02-home.webp" alt="" loading="lazy" width="720" height="1600"></a>
+          <div class="app-body">
+            <div class="app-head">
+              <img class="app-icon" src="apps/jumble-crosswords/img/icon.webp" alt="" width="64" height="64">
+              <div>
+                <h3 id="t-jumble-crosswords"><a href="apps/jumble-crosswords/">Jumble Crosswords</a></h3>
+                <p class="app-tagline">Crosswords meet anagrams.</p>
+              </div>
+            </div>
+            <ul class="chips" aria-label="About this app"><li>Word puzzle</li><li>Kotlin</li><li>Jetpack Compose</li><li>Supabase</li></ul>
+            <p class="app-desc">A crossword with no written clues. Every puzzle has one category and a pool of letter tiles to fill the grid with, decoys included.</p>
+            <div class="app-links">
+              <a class="btn btn-primary btn-small" href="apps/jumble-crosswords/">More about Jumble Crosswords <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-secondary btn-small" href="apps/jumble-crosswords/#screenshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Screenshots</a>
+              <a class="btn btn-secondary btn-small" href="apps/jumble-crosswords/#demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14"/><path d="M16 10l6-3v10l-6-3"/></svg> Demo</a>
+              <a class="btn btn-secondary btn-small" href="https://play.google.com/store/apps/details?id=com.jumblecrosswords.app" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v18.4c0 .6.7 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.7 2.1c-.5-.3-1.2.1-1.2.7z"/></svg> Get it on Google Play</a>
+            </div>
+          </div>
+        </article>
+        <article class="app-row app-scatterwords" aria-labelledby="t-scatterwords">
+          <a class="app-media" href="apps/scatterwords/#screenshots" aria-label="ScatterWords screenshots"><img src="apps/scatterwords/img/01-combo.webp" alt="" loading="lazy" width="720" height="1600"><img src="apps/scatterwords/img/02-daily.webp" alt="" loading="lazy" width="720" height="1600"></a>
+          <div class="app-body">
+            <div class="app-head">
+              <img class="app-icon" src="apps/scatterwords/img/icon.webp" alt="" width="64" height="64">
+              <div>
+                <h3 id="t-scatterwords"><a href="apps/scatterwords/">ScatterWords</a></h3>
+                <p class="app-tagline">Tap what fits. Skip what doesn&#x27;t.</p>
+              </div>
+            </div>
+            <ul class="chips" aria-label="About this app"><li>Word game</li><li>React Native</li><li>Expo</li><li>Reanimated</li></ul>
+            <p class="app-desc">A fast, calm word-sorting game. Words drift, fall, rise and flip across the screen; tap the ones that fit the category and let the rest go.</p>
+            <div class="app-links">
+              <a class="btn btn-primary btn-small" href="apps/scatterwords/">More about ScatterWords <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-secondary btn-small" href="apps/scatterwords/#screenshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Screenshots</a>
+              <a class="btn btn-secondary btn-small" href="apps/scatterwords/#demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14"/><path d="M16 10l6-3v10l-6-3"/></svg> Demo</a>
+              <a class="btn btn-secondary btn-small" href="https://play.google.com/store/apps/details?id=com.scatterwords.app" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v18.4c0 .6.7 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.7 2.1c-.5-.3-1.2.1-1.2.7z"/></svg> Get it on Google Play</a>
+            </div>
+          </div>
+        </article>
+        <article class="app-row app-wordstack" aria-labelledby="t-wordstack">
+          <a class="app-media" href="apps/wordstack/#screenshots" aria-label="Wordstack screenshots"><img src="apps/wordstack/img/01-board.webp" alt="" loading="lazy" width="720" height="1600"><img src="apps/wordstack/img/02-words.webp" alt="" loading="lazy" width="720" height="1600"></a>
+          <div class="app-body">
+            <div class="app-head">
+              <img class="app-icon" src="apps/wordstack/img/icon.webp" alt="" width="64" height="64">
+              <div>
+                <h3 id="t-wordstack"><a href="apps/wordstack/">Wordstack</a></h3>
+                <p class="app-tagline">Spell words. Stack blocks.</p>
+              </div>
+            </div>
+            <ul class="chips" aria-label="About this app"><li>Word game</li><li>Kotlin</li><li>Jetpack Compose</li><li>Supabase</li></ul>
+            <p class="app-desc">Falling blocks meet word puzzles. Every block is a letter; spell words as they land, and fill a row to win a bonus round.</p>
+            <div class="app-links">
+              <a class="btn btn-primary btn-small" href="apps/wordstack/">More about Wordstack <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-secondary btn-small" href="apps/wordstack/#screenshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Screenshots</a>
+              <a class="btn btn-secondary btn-small" href="apps/wordstack/#demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14"/><path d="M16 10l6-3v10l-6-3"/></svg> Demo</a>
+              <a class="btn btn-secondary btn-small" href="https://play.google.com/store/apps/details?id=com.wordstack.app" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v18.4c0 .6.7 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.7 2.1c-.5-.3-1.2.1-1.2.7z"/></svg> Get it on Google Play</a>
+            </div>
+          </div>
+        </article>
+        <article class="app-row app-learn-everything" aria-labelledby="t-learn-everything">
+          <a class="app-media" href="apps/learn-everything/#screenshots" aria-label="Learn Everything screenshots"><img src="apps/learn-everything/img/01-lesson-cover.webp" alt="" loading="lazy" width="720" height="1600"><img src="apps/learn-everything/img/02-one-idea-per-card.webp" alt="" loading="lazy" width="720" height="1600"></a>
+          <div class="app-body">
+            <div class="app-head">
+              <img class="app-icon" src="apps/learn-everything/img/icon.webp" alt="" width="64" height="64">
+              <div>
+                <h3 id="t-learn-everything"><a href="apps/learn-everything/">Learn Everything</a></h3>
+                <p class="app-tagline">Swipe to learn anything.</p>
+              </div>
+            </div>
+            <ul class="chips" aria-label="About this app"><li style="border-color: var(--app); color: var(--app-ink)">New</li><li>Education</li><li>React Native</li><li>Expo</li><li>Claude API</li></ul>
+            <p class="app-desc">Bite-size lessons instead of doomscrolling. Pick from about 8,700 topics; Claude designs the course and writes every lesson as a deck of swipeable cards.</p>
+            <div class="app-links">
+              <a class="btn btn-primary btn-small" href="apps/learn-everything/">More about Learn Everything <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn-secondary btn-small" href="apps/learn-everything/#screenshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Screenshots</a>
+              <a class="btn btn-secondary btn-small" href="apps/learn-everything/#demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14"/><path d="M16 10l6-3v10l-6-3"/></svg> Demo</a>
+              <a class="btn btn-secondary btn-small" href="https://play.google.com/store/apps/details?id=com.learneverything.app" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v18.4c0 .6.7 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.7 2.1c-.5-.3-1.2.1-1.2.7z"/></svg> Get it on Google Play</a>
+            </div>
+          </div>
+        </article>
       </div>
-
-      <!--
-        One <li class="app"> per app, newest or most useful first. To add an app, copy a block and change:
-          data-category  the filter it appears under (one word or phrase, e.g. "Learning")
-          --app          its colour: var(--c-red | magenta | blue | teal | purple | amber | green)
-          href, icon, name, tags, description, host
-        An optional <span class="tag tag-status"> marks it "New", "Beta" or "Coming soon".
-      -->
-      <ul class="apps" id="app-list">
-        <li class="app" data-category="Learning">
-          <a class="app-card" href="https://tutor.jaskl.ca" style="--app: var(--c-magenta)">
-            <span class="app-top">
-              <span class="app-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 8v6"/></svg>
-              </span>
-              <span class="app-tags"><span class="tag">Learning</span><span class="tag tag-status">Free to start</span></span>
-            </span>
-            <span class="app-name">AI Tutor</span>
-            <span class="app-desc">Self-study university courses with a patient AI tutor. Unit overviews, worked examples, practice questions marked from a photo of your handwritten working, then quizzes and exams.</span>
-            <span class="app-go"><span class="app-host">tutor.jaskl.ca</span><span class="app-open">Open <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </a>
-        </li>
-        <li class="app" data-category="People">
-          <a class="app-card" href="https://kindred.jaskl.ca" style="--app: var(--c-teal)">
-            <span class="app-top">
-              <span class="app-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg>
-              </span>
-              <span class="app-tags"><span class="tag">People</span></span>
-            </span>
-            <span class="app-name">Kindred AI</span>
-            <span class="app-desc">Find the people who think like you do. Answer what you actually believe, see whose answers look like yours, and write to them.</span>
-            <span class="app-go"><span class="app-host">kindred.jaskl.ca</span><span class="app-open">Open <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </a>
-        </li>
-        <li class="app" data-category="Learning">
-          <a class="app-card" href="https://python.jaskl.ca" style="--app: var(--c-blue)">
-            <span class="app-top">
-              <span class="app-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M14 4l-4 16"/></svg>
-              </span>
-              <span class="app-tags"><span class="tag">Learning</span><span class="tag tag-status">Private</span></span>
-            </span>
-            <span class="app-name">Python with Claude</span>
-            <span class="app-desc">A full Python course, from your first print() to pandas and PySpark. Write the code, paste it in, and get it checked line by line, with a tutor to ask whenever you're stuck.</span>
-            <span class="app-go"><span class="app-host">python.jaskl.ca</span><span class="app-open">Open <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
-          </a>
-        </li>
-        <!-- Always last: hidden while searching or filtering. -->
-        <li class="app more" id="more">
-          <a class="app-card" href="#contact">
-            <span class="app-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            </span>
-            <span class="app-name">More on the way</span>
-            <span class="app-desc">New apps are added here as they launch. Have an idea for one, or want something built?</span>
-            <span class="app-open">Tell us <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </a>
-        </li>
-      </ul>
-      <p class="empty muted" id="empty" hidden>No apps match that. <button class="btn btn-ghost" type="button" id="clear">Show all apps</button></p>
     </div>
   </section>
 
-  <section class="block" id="about" aria-labelledby="about-title">
+  <section class="block" id="experience" aria-labelledby="exp-title">
     <div class="wrap">
-      <div class="about">
+      <div class="exp">
         <div>
-          <p class="kicker">About</p>
-          <h2 id="about-title">A small software company</h2>
+          <p class="kicker">Experience</p>
+          <h2 id="exp-title">Seven years in data, now shipping apps</h2>
+          <p class="exp-years">7+<small>years as a data engineer</small></p>
         </div>
-        <div class="body">
-          <p>JASKL is Kevin Boak's software company. It builds web apps that are quick to start, clear to use and honest about what they cost.</p>
-          <p class="muted">Each app gets its own address under jaskl.ca and shares one look, so once you know one, you know them all. When something is new, it shows up on this page first.</p>
+        <div class="exp-body">
+          <p>Before apps, I was a backend data engineer. I built and ran the pipelines that move data from source systems into warehouses, modelled it so analysts and products could trust it, and kept it all running on schedule.</p>
+          <p class="muted">That background is all over the apps. The word lists are cleaned by pipelines, the level generators are checked against reference output, and scores are validated on the server before they reach a leaderboard. The parts users never see get the same care as the parts they do.</p>
+          <ol class="timeline">
+            <li><span class="when">Now</span><div><h3>Android app developer, JASKL</h3><p>Designing, building and publishing my own apps end to end: native Kotlin with Jetpack Compose and React Native with Expo, Supabase and Firebase backends, Google Play billing and ads, and the Claude API.</p></div></li>
+            <li><span class="when">7+ years</span><div><h3>Data engineer</h3><p>Batch and streaming pipelines, data modelling and warehousing, SQL and Python at scale, orchestration and data quality checks for production analytics.</p></div></li>
+          </ol>
         </div>
       </div>
-      <div class="pillars">
-        <div class="pillar"><span class="pillar-n">01</span><h3>One job, done well</h3><p>Every app solves a single problem properly instead of a dozen badly.</p></div>
-        <div class="pillar"><span class="pillar-n">02</span><h3>Free to try</h3><p>Start without paying. Prices are shown up front, before you commit to anything.</p></div>
-        <div class="pillar"><span class="pillar-n">03</span><h3>A person replies</h3><p>Questions and support go to a real inbox, read by the person who built the app.</p></div>
+      <div class="skills">
+        <div class="skill"><h3>Data engineering</h3><ul class="chips"><li>SQL</li><li>Python</li><li>Spark / PySpark</li><li>ETL / ELT</li><li>Data modelling</li><li>Warehousing</li><li>Orchestration</li><li>Data quality</li></ul></div>
+        <div class="skill"><h3>Android</h3><ul class="chips"><li>Kotlin</li><li>Jetpack Compose</li><li>React Native</li><li>Expo</li><li>TypeScript</li><li>Room / SQLite</li><li>Reanimated</li></ul></div>
+        <div class="skill"><h3>Backend</h3><ul class="chips"><li>Supabase</li><li>Postgres + RLS</li><li>Edge Functions</li><li>Firebase</li><li>FCM push</li><li>Play Billing</li><li>AdMob</li></ul></div>
+        <div class="skill"><h3>AI</h3><ul class="chips"><li>Claude API</li><li>Structured outputs</li><li>Content generation</li><li>Claude Code</li></ul></div>
       </div>
+    </div>
+  </section>
+
+  <section class="block" id="web" aria-labelledby="web-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Also on the web</p>
+          <h2 id="web-title">Web apps</h2>
+        </div>
+        <p class="muted">Each one lives at its own address under jaskl.ca.</p>
+      </div>
+      <ul class="webapps">
+        <li><a class="webapp" href="https://tutor.jaskl.ca" style="--c: #b02a78"><b>AI Tutor</b><span>Self-study university courses with a patient AI tutor: worked examples, practice questions marked from a photo of your handwriting, quizzes and exams.</span><em>tutor.jaskl.ca →</em></a></li>
+        <li><a class="webapp" href="https://kindred.jaskl.ca" style="--c: #0f7c7c"><b>Kindred AI</b><span>Find the people who think like you do. Answer what you actually believe, see whose answers look like yours, and write to them.</span><em>kindred.jaskl.ca →</em></a></li>
+        <li><a class="webapp" href="https://python.jaskl.ca" style="--c: #2f5fa8"><b>Python with Claude</b><span>A full Python course, from your first print() to pandas and PySpark, with every exercise checked line by line. Private.</span><em>python.jaskl.ca →</em></a></li>
+      </ul>
     </div>
   </section>
 
   <section class="block" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div class="contact-box">
-        <div class="contact-info">
+      <div class="contact">
+        <div>
           <p class="kicker">Contact</p>
           <h2 id="contact-title">Get in touch</h2>
-          <p class="muted">Support with an app, a business enquiry, or an idea: email us and you'll hear back from a person.</p>
-          <a class="email" href="mailto:jaskl.support@gmail.com">jaskl.support@gmail.com</a>
+          <p class="muted">Help with one of the apps, a job or a project, or just a hello. A person reads every email.</p>
+          <p style="margin-top: 18px"><a class="email" href="mailto:jaskl.support@gmail.com">jaskl.support@gmail.com</a></p>
+        </div>
+        <div>
           <div class="actions">
-            <a class="btn btn-primary" href="mailto:jaskl.support@gmail.com">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>
-              Email us
-            </a>
-            <button class="btn btn-secondary" type="button" id="copy">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12"/><path d="M5 15H3V3h12v2"/></svg>
-              Copy address
-            </button>
+            <a class="btn btn-primary" href="mailto:jaskl.support@gmail.com" style="--app: var(--accent); --on-app: var(--on-accent)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg> Email me</a>
+            <button class="btn btn-secondary" type="button" id="copy" data-email="jaskl.support@gmail.com"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12"/><path d="M5 15H3V3h12v2"/></svg> Copy address</button>
           </div>
           <span class="copied" id="copied" role="status"></span>
         </div>
-
-        <!-- Writes the email for you: opens your email app with the subject and message filled in. -->
-        <form class="contact-form" id="contact-form">
-          <div class="field">
-            <label for="topic">What's it about?</label>
-            <select class="input" id="topic">
-              <option value="General question">General question</option>
-              <!-- "Help with <app>" options are added from the app list. -->
-              <option value="Business enquiry">Business enquiry</option>
-              <option value="App idea">An idea for an app</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea class="input" id="message" placeholder="How can we help?" required></textarea>
-          </div>
-          <button class="btn btn-primary" type="submit">Write the email</button>
-          <p class="form-note muted">Opens your email app with this filled in, addressed to jaskl.support@gmail.com.</p>
-        </form>
       </div>
     </div>
   </section>
@@ -412,93 +310,13 @@
   <div class="wrap">
     <span class="muted">© <span id="year">2026</span> JASKL · Kevin Boak</span>
     <nav aria-label="Footer">
-      <a href="#apps">Apps</a>
-      <a href="#about">About</a>
+      <a href="./#apps">Android apps</a>
+      <a href="./#experience">Experience</a>
+      <a href="./#web">Web apps</a>
       <a href="mailto:jaskl.support@gmail.com">jaskl.support@gmail.com</a>
     </nav>
   </div>
 </footer>
-
-<script>
-(function () {
-  var EMAIL = "jaskl.support@gmail.com";
-  var FILTER_FROM = 5; // show search and filters from this many apps
-
-  var apps = [].slice.call(document.querySelectorAll(".app:not(.more)"));
-  var more = document.getElementById("more");
-  var nameOf = function (li) { return li.querySelector(".app-name").textContent.trim(); };
-  var count = document.getElementById("count");
-  var plural = function (n) { return n + (n === 1 ? " app" : " apps"); };
-
-  document.getElementById("year").textContent = new Date().getFullYear();
-
-  // Theme: follows the device until the button picks one.
-  var root = document.documentElement, themeBtn = document.getElementById("theme");
-  var isDark = function () { return root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-  var labelTheme = function () { var d = isDark(); themeBtn.setAttribute("aria-label", d ? "Switch to light mode" : "Switch to dark mode"); themeBtn.title = d ? "Light mode" : "Dark mode"; };
-  themeBtn.addEventListener("click", function () {
-    var t = isDark() ? "light" : "dark";
-    root.dataset.theme = t;
-    try { localStorage.setItem("jaskl.theme", t); } catch (e) {}
-    labelTheme();
-  });
-  labelTheme();
-
-  // The hero picture: one lit square per app, in its colour.
-  var tiles = document.getElementById("tiles");
-  for (var i = 0; i < 16; i++) {
-    var s = document.createElement("span");
-    if (i === 0) s.className = "mark";
-    else if (i <= apps.length) { s.className = "on"; s.style.setProperty("--tile", apps[i - 1].querySelector(".app-card").style.getPropertyValue("--app")); }
-    tiles.appendChild(s);
-  }
-
-  // Search and filters.
-  var q = document.getElementById("q"), chips = document.getElementById("chips"), empty = document.getElementById("empty");
-  var category = "All";
-  var cats = ["All"];
-  apps.forEach(function (li) { var c = li.dataset.category; if (c && cats.indexOf(c) < 0) cats.push(c); });
-  cats.forEach(function (c) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "chip"; b.textContent = c; b.setAttribute("aria-pressed", String(c === "All"));
-    b.addEventListener("click", function () { category = c; [].forEach.call(chips.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); }); apply(); });
-    chips.appendChild(b);
-  });
-  function apply() {
-    var term = q.value.trim().toLowerCase(), shown = 0;
-    apps.forEach(function (li) {
-      var ok = (category === "All" || li.dataset.category === category) && (!term || li.textContent.toLowerCase().indexOf(term) >= 0);
-      li.hidden = !ok; if (ok) shown++;
-    });
-    var filtering = term || category !== "All";
-    more.hidden = !!filtering;
-    empty.hidden = shown > 0;
-    count.textContent = filtering ? shown + " of " + plural(apps.length) : plural(apps.length);
-  }
-  q.addEventListener("input", apply);
-  document.getElementById("clear").addEventListener("click", function () { q.value = ""; chips.firstChild.click(); });
-  document.getElementById("tools").hidden = apps.length < FILTER_FROM;
-  apply();
-
-  // Contact: copy the address, and the form that writes the email.
-  var copied = document.getElementById("copied");
-  document.getElementById("copy").addEventListener("click", function () {
-    var done = function (ok) { copied.textContent = ok ? "Copied " + EMAIL : "Copy failed. The address is " + EMAIL; setTimeout(function () { copied.textContent = ""; }, 4000); };
-    if (navigator.clipboard) navigator.clipboard.writeText(EMAIL).then(function () { done(true); }, function () { done(false); });
-    else done(false);
-  });
-  var topic = document.getElementById("topic");
-  apps.slice().reverse().forEach(function (li) {
-    var o = document.createElement("option"); o.value = o.textContent = "Help with " + nameOf(li);
-    topic.insertBefore(o, topic.options[1]);
-  });
-  document.getElementById("contact-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var msg = document.getElementById("message").value.trim();
-    if (!msg) return;
-    location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(topic.value + " (jaskl.ca)") + "&body=" + encodeURIComponent(msg);
-  });
-})();
-</script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

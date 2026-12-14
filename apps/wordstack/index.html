@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordstack · Spell words. Stack blocks. · Android app by JASKL</title>
+<meta name="description" content="Falling blocks meet word puzzles. Every block is a letter; spell words as they land, and fill a row to win a bonus round.">
+<meta name="author" content="Kevin Boak">
+<link rel="canonical" href="https://jaskl.ca/apps/wordstack/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect x=%272%27 y=%272%27 width=%2712%27 height=%2712%27 fill=%27%23ec3013%27/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f3f2f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jaskl.ca/apps/wordstack/">
+<meta property="og:site_name" content="JASKL">
+<meta property="og:title" content="Wordstack · Spell words. Stack blocks. · Android app by JASKL">
+<meta property="og:description" content="Falling blocks meet word puzzles. Every block is a letter; spell words as they land, and fill a row to win a bonus round.">
+<meta property="og:image" content="https://jaskl.ca/apps/wordstack/img/feature.webp">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "MobileApplication",
+ "name": "Wordstack",
+ "operatingSystem": "Android",
+ "applicationCategory": "GameApplication",
+ "description": "Falling blocks meet word puzzles. Every block is a letter; spell words as they land, and fill a row to win a bonus round.",
+ "url": "https://jaskl.ca/apps/wordstack/",
+ "installUrl": "https://play.google.com/store/apps/details?id=com.wordstack.app",
+ "image": "https://jaskl.ca/apps/wordstack/img/feature.webp",
+ "screenshot": [
+  "https://jaskl.ca/apps/wordstack/img/01-board.webp",
+  "https://jaskl.ca/apps/wordstack/img/02-words.webp",
+  "https://jaskl.ca/apps/wordstack/img/03-game-over.webp",
+  "https://jaskl.ca/apps/wordstack/img/04-home.webp"
+ ],
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "CAD"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Kevin Boak",
+  "url": "https://jaskl.ca/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "JASKL",
+  "url": "https://jaskl.ca/"
+ }
+}
+</script>
+<!-- The saved theme, before anything paints (no flash). -->
+<script>try { var t = localStorage.getItem("jaskl.theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+  :root { --app: #0e7490; --app-ink: #0e7490; --on-app: #ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --app: #5ec8e5; --app-ink: #7dd8ef; --on-app: #0d1420; } }
+  :root[data-theme="dark"] { --app: #5ec8e5; --app-ink: #7dd8ef; --on-app: #0d1420; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="JASKL home"><span class="brand-mark" aria-hidden="true"></span>JASKL</a>
+    <a class="nav-link" href="#screenshots">Screenshots</a>
+    <a class="nav-link hide-sm" href="#demo">Demo</a>
+    <a class="nav-link hide-sm" href="#how-its-built">How it's built</a>
+    <a class="nav-link" href="../../#apps">All apps</a>
+    <button class="btn theme-btn" type="button" id="theme" aria-label="Switch to dark mode" title="Dark mode">
+      <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="app-hero">
+    <div class="wrap">
+      <div>
+        <p class="crumbs"><a href="../../">JASKL</a> / <a href="../../#apps">Android apps</a> / Wordstack</p>
+        <div class="app-head">
+          <img class="app-icon" src="img/icon.webp" alt="" width="88" height="88">
+          <div>
+            <h1>Wordstack</h1>
+            <p class="app-tagline">Spell words. Stack blocks.</p>
+          </div>
+        </div>
+        <p class="lede">Falling blocks meet word puzzles. Every block is a letter tile. Steer each piece as it falls and spell words across, down or diagonally as it lands. Words score, but the letters stay, so RIB now can become BRIBE later.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.wordstack.app" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v18.4c0 .6.7 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.7 2.1c-.5-.3-1.2.1-1.2.7z"/></svg> Get it on Google Play</a>
+          <a class="btn btn-secondary" href="#demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14"/><path d="M16 10l6-3v10l-6-3"/></svg> Watch the demo</a>
+          <a class="btn btn-secondary" href="#screenshots"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Screenshots</a>
+        </div>
+        <ul class="chips" aria-label="About this app"><li>Android</li><li>Word game</li><li>Kotlin</li><li>Jetpack Compose</li><li>Supabase</li><li>Python pipelines</li></ul>
+        <p class="status muted">Free to download, for Android phones.</p>
+      </div>
+      <div class="phone"><img src="img/01-board.webp" alt="Mid-game: 433 points, with recent words TAR, AGE, CAN and OCA" width="720" height="1600"></div>
+    </div>
+  </section>
+
+  <section class="block" id="screenshots" aria-labelledby="shots-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Screenshots</p>
+          <h2 id="shots-title">A look inside</h2>
+        </div>
+        <p class="shots-hint muted">Screens captured from the app running on Android, then the store art. Tap any one to see it full size, and scroll sideways for more.</p>
+      </div>
+      <ul class="shots">
+        <li><button class="shot" type="button" aria-label="View larger: Mid-game: 433 points, with recent words TAR, AGE, CAN and OCA"><img src="img/01-board.webp" alt="Mid-game: 433 points, with recent words TAR, AGE, CAN and OCA" loading="lazy"></button><span class="shot-cap">Mid-game: 433 points, with recent words TAR, AGE, CAN and OCA</span></li>
+        <li><button class="shot" type="button" aria-label="View larger: Words found so far, shown above the board with their points"><img src="img/02-words.webp" alt="Words found so far, shown above the board with their points" loading="lazy"></button><span class="shot-cap">Words found so far, shown above the board with their points</span></li>
+        <li><button class="shot" type="button" aria-label="View larger: Stacked out: score, words made and your best"><img src="img/03-game-over.webp" alt="Stacked out: score, words made and your best" loading="lazy"></button><span class="shot-cap">Stacked out: score, words made and your best</span></li>
+        <li><button class="shot" type="button" aria-label="View larger: Home: best scores, tokens, power-ups and daily achievements"><img src="img/04-home.webp" alt="Home: best scores, tokens, power-ups and daily achievements" loading="lazy"></button><span class="shot-cap">Home: best scores, tokens, power-ups and daily achievements</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <div class="demo">
+        <div class="phone">
+          <video src="demo.mp4" poster="img/demo-poster.webp" controls muted loop playsinline preload="none" data-autoplay aria-label="Wordstack demo video"></video>
+        </div>
+        <div class="demo-text">
+          <p class="kicker">Demo</p>
+          <h2 id="demo-title">Watch a full game</h2>
+          <p class="muted">An unedited game, recorded on an Android emulator: pieces land, words light up and score one at a time, and the board fills until it stacks out at 433 points.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.wordstack.app" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 2.8v18.4c0 .6.7 1 1.2.7l15.6-9.2c.5-.3.5-1.1 0-1.4L5.7 2.1c-.5-.3-1.2.1-1.2.7z"/></svg> Get it on Google Play</a>
+              
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Features</p>
+          <h2 id="features-title">What's in it</h2>
+        </div>
+      </div>
+      <ul class="features">
+        <li><h3>Letters stay on the board</h3><p>Each word scores its letter values times its length, and its letters stay put to build longer words later.</p></li>
+        <li><h3>Fill a row, win a bonus round</h3><p>A full row gives you 30 seconds to unscramble its letters into as many words as you can, then it clears and everything drops.</p></li>
+        <li><h3>Power-ups for tight spots</h3><p>Scramble shuffles every letter on the board. Bomb blows up a 5×5 square, where and when you choose.</p></li>
+        <li><h3>Achievements</h3><p>New goals every day, like clearing 10 rows or making 30 words, plus all-time milestones.</p></li>
+        <li><h3>Leaderboards</h3><p>See how your best games rank today, this week and of all time.</p></li>
+        <li><h3>A real dictionary</h3><p>About 50,000 real English words, every one with a definition. Tap any word in your collection to read it.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="how-its-built" aria-labelledby="built-title">
+    <div class="wrap">
+      <div class="build">
+        <div>
+          <p class="kicker">How it's built</p>
+          <h2 id="built-title">Under the hood</h2>
+          <div class="notes muted">
+            <p>The word list is built by a pipeline: start from the public-domain ENABLE list, remove profanity, then keep only words WordNet can define. That leaves about 52,000 of ENABLE&#x27;s 80,000 and drops obscure Scrabble words nobody would recognise.</p>
+            <p>Pieces never carry nonsense. Every two touching tiles form a letter pair that&#x27;s common in English, from tables a script generates from the common-word list.</p>
+            <p>Guest accounts hand over to Google sign-in with a one-time ticket, and the server decides whether the guest&#x27;s games move across or the account&#x27;s existing progress wins. Nothing is ever half-merged.</p>
+          </div>
+        </div>
+        <ul class="stack">
+            <li><b>Language</b><span>Kotlin</span></li>
+            <li><b>UI</b><span>Jetpack Compose, dark and light themes</span></li>
+            <li><b>Game rules</b><span>Pure Kotlin board, pieces, word finder and game state machine, unit tested</span></li>
+            <li><b>Data</b><span>DataStore with offline queues for games and events</span></li>
+            <li><b>Backend</b><span>Supabase: guest and Google accounts, game sync, row-level security, RPCs</span></li>
+            <li><b>Content</b><span>Python pipelines for the word list, letter combinations and sound effects</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">More from JASKL</p>
+          <h2 id="more-title">Other apps</h2>
+        </div>
+        <a class="btn btn-secondary" href="../../#apps">All apps <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <ul class="others">
+        <li><a href="../wordsquares/"><img src="../wordsquares/img/icon.webp" alt="" width="52" height="52" loading="lazy"><span><b>WordSquares</b><span>Slide. Lock. Spell it both ways.</span></span></a></li>
+        <li><a href="../jumble-crosswords/"><img src="../jumble-crosswords/img/icon.webp" alt="" width="52" height="52" loading="lazy"><span><b>Jumble Crosswords</b><span>Crosswords meet anagrams.</span></span></a></li>
+        <li><a href="../scatterwords/"><img src="../scatterwords/img/icon.webp" alt="" width="52" height="52" loading="lazy"><span><b>ScatterWords</b><span>Tap what fits. Skip what doesn&#x27;t.</span></span></a></li>
+        <li><a href="../learn-everything/"><img src="../learn-everything/img/icon.webp" alt="" width="52" height="52" loading="lazy"><span><b>Learn Everything</b><span>Swipe to learn anything.</span></span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+  <div class="lightbox-inner">
+    <span class="lb-count"></span>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <img alt="">
+    <button class="lb-btn lb-next" type="button" aria-label="Next screenshot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    <button class="lb-btn lb-close" type="button" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <span class="lb-cap"></span>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span class="muted">© <span id="year">2026</span> JASKL · Kevin Boak</span>
+    <nav aria-label="Footer">
+      <a href="../../#apps">Android apps</a>
+      <a href="../../#experience">Experience</a>
+      <a href="../../#web">Web apps</a>
+      <a href="mailto:jaskl.support@gmail.com">jaskl.support@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>
