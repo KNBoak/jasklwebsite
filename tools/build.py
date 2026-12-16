@@ -219,6 +219,7 @@ WEB_APPS = [
     ("https://tutor.jaskl.ca", "AI Tutor", "Self-study university courses with a patient AI tutor: worked examples, practice questions marked from a photo of your handwriting, quizzes and exams.", "#b02a78", "tutor.jaskl.ca"),
     ("https://kindred.jaskl.ca", "Kindred AI", "Find the people who think like you do. Answer what you actually believe, see whose answers look like yours, and write to them.", "#0f7c7c", "kindred.jaskl.ca"),
     ("https://python.jaskl.ca", "Python with Claude", "A full Python course, from your first print() to pandas and PySpark, with every exercise checked line by line. Private.", "#2f5fa8", "python.jaskl.ca"),
+    ("https://resumebuilder.jaskl.ca", "Resume Builder", "Paste a job posting and get a resume and cover letter written for it from my profile, saved to Google Drive, with a tracker for every application. Private.", "#a3520c", "resumebuilder.jaskl.ca"),
 ]
 
 # ——— shared pieces ———
